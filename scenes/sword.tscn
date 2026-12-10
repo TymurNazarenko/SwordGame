@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://brd1hdx7tcukb"]
+
+[ext_resource type="Script" uid="uid://e1y0dpx21weg" path="res://scenes/sword_sprite_2d.gd" id="2_n355p"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ycbs3"]
+load_path = "res://.godot/imported/sword.png-0795e672da260389e06ed26faa9351bc.ctex"
+
+[node name="Sword" type="RigidBody2D" unique_id=2061175094]
+mass = 3.0
+gravity_scale = 0.0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=946479490]
+scale = Vector2(0.043435246, 0.043435246)
+polygon = PackedVector2Array(185, -38, 186, 41, 575, 41, 617, 19, 617, -19, 575, -41)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1112249132]
+scale = Vector2(0.043435246, 0.043435246)
+texture = SubResource("CompressedTexture2D_ycbs3")
+centered = false
+offset = Vector2(0, -112.5)
+script = ExtResource("2_n355p")

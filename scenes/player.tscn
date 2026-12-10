@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://bjptg4nftw2va"]
 
+[ext_resource type="Script" uid="uid://bexe5mawypjfj" path="res://scenes/player.gd" id="1_g2els"]
 [ext_resource type="Texture2D" uid="uid://df4oqgffel5sn" path="res://assets/sprites/knight.png" id="1_lj8jo"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_g2brh"]
@@ -38,18 +39,26 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_qcgch"]
-size = Vector2(11, 15)
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qcgch"]
 
-[node name="Player" type="CharacterBody2D" unique_id=95913959]
+[node name="Player" type="Node2D" unique_id=1500440972]
+script = ExtResource("1_g2els")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1296800536]
+[node name="Hand" type="PinJoint2D" parent="." unique_id=997326272]
+position = Vector2(0, -7)
+node_a = NodePath("../Knight")
+
+[node name="Knight" type="RigidBody2D" parent="." unique_id=730027006]
+lock_rotation = true
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Knight" unique_id=1953852914]
 position = Vector2(0, -12)
 sprite_frames = SubResource("SpriteFrames_nthwe")
 animation = &"idle"
 autoplay = "idle"
 frame_progress = 0.84103936
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1693647198]
-position = Vector2(-0.5, -7.5)
-shape = SubResource("RectangleShape2D_qcgch")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Knight" unique_id=784752686]
+position = Vector2(0, -7)
+scale = Vector2(0.5200006, 0.48000118)
+shape = SubResource("CapsuleShape2D_qcgch")
