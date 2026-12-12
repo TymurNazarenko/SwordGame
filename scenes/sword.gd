@@ -3,11 +3,11 @@ extends RigidBody2D
 @export var swing_rpm := 75.0
 @export var swing_max_torque := 1000000.0
 
-@export var dash_swing_rpm := 180.0
-@export var dash_swing_max_torque := 2500000.0
+@export var dash_swing_rpm := 240.0
+@export var dash_swing_max_torque := 5000000.0
 @export var dash_swing_cooldown_ms := 1500
 
-var lastDashSwing: int
+var last_dash_swing_time: int
 
 func _swing(dir, target_rpm, max_torque):
 	var state := PhysicsServer2D.body_get_direct_state(get_rid())
@@ -18,7 +18,7 @@ func _swing(dir, target_rpm, max_torque):
 	var torque_needed := velocity_left / (state.inverse_inertia * get_physics_process_delta_time())
 	apply_torque(dir * minf(torque_needed, max_torque))
 
-func swing(direction: float, delta: float) -> void:
+func swing(direction: float) -> void:
 	var dir := signf(direction)
 	
 	if dir == 0.0:
@@ -29,21 +29,23 @@ func swing(direction: float, delta: float) -> void:
 	
 	_swing(dir, swing_rpm, swing_max_torque)
 
+func can_dash_swing(dir: float) -> bool:
+	return dir != 0.0
+
 func dash_swing(dir: float) -> void:
+	if not can_dash_swing(dir):
+		return
+	
 	_swing(dir, dash_swing_rpm, dash_swing_max_torque)
 	# TODO visual effect
+	print("Dash swing!")
 
-func dash_swing_with_cooldown(direction: float) -> void:
-	var dir := signf(direction)
-	if dir == 0.0:
+func dash_swing_with_cooldown(dir: float) -> void:
+	if not can_dash_swing(dir):
 		return
 	
 	var now := Time.get_ticks_msec()
-	
-	# Cooldown
-	if lastDashSwing and now - lastDashSwing < dash_swing_cooldown_ms:
+	if last_dash_swing_time and now - last_dash_swing_time < dash_swing_cooldown_ms:
 		return
-	
 	dash_swing(dir)
-	
-	lastDashSwing = now
+	last_dash_swing_time = now

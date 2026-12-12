@@ -53,7 +53,7 @@ ground_friction = 0.0
 position = Vector2(0, -7)
 node_a = NodePath("..")
 
-[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1991483786]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1991483786]
 position = Vector2(0, -12)
 sprite_frames = SubResource("SpriteFrames_nthwe")
 animation = &"idle"
