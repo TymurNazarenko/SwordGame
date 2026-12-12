@@ -1,2 +1,6 @@
 - Make a test level
+- Make the visual for a dash swing
+- Make more weapons
+- Make enemies
+- Make some special interactions when a dash swing hits the ground or an enemy
 - Ensure player, swords, and level all have a consistent pixel size

@@ -54,14 +54,14 @@ ground_friction = 0.0
 position = Vector2(0, -7)
 node_a = NodePath("..")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1991483786]
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1991483786]
 position = Vector2(0, -12)
 sprite_frames = SubResource("SpriteFrames_nthwe")
 animation = &"idle"
 autoplay = "idle"
 frame_progress = 0.84103936
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=51422383]
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=51422383]
 position = Vector2(0, -7)
 scale = Vector2(0.5200006, 0.48000118)
 shape = SubResource("CapsuleShape2D_g2els")

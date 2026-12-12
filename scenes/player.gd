@@ -1,7 +1,7 @@
 extends RigidBody2D
 
 @onready var hand: PinJoint2D = $Hand
-@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var sprite: AnimatedSprite2D = $Sprite
 
 @export var walk_speed := 100.0
 @export var ground_acceleration := 9000.0
