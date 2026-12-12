@@ -1,4 +1,2 @@
 - Make a test level
-- Make the sword vertical instead of horizontal
 - Ensure player, swords, and level all have a consistent pixel size
-- Fix the bug where switching a weapon while pressing a swinging direction makes it swing way too fast

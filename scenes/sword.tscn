@@ -7,18 +7,18 @@
 load_path = "res://.godot/imported/sword.png-0795e672da260389e06ed26faa9351bc.ctex"
 
 [node name="Sword" type="RigidBody2D" unique_id=2061175094]
+collision_layer = 4
 center_of_mass_mode = 1
-center_of_mass = Vector2(16, 0)
+center_of_mass = Vector2(0, -16)
 can_sleep = false
 script = ExtResource("1_n355p")
-
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=946479490]
-scale = Vector2(0.043435246, 0.043435246)
-polygon = PackedVector2Array(185, -38, 186, 41, 575, 41, 617, 19, 617, -19, 575, -41)
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1112249132]
 scale = Vector2(0.043435246, 0.043435246)
 texture = SubResource("CompressedTexture2D_ycbs3")
 centered = false
-offset = Vector2(0, -112.5)
+offset = Vector2(-112.5, -617)
 script = ExtResource("2_n355p")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1418418406]
+polygon = PackedVector2Array(-1.6953125, -8.0390625, -1.703125, -24.945313, -0.84186125, -26.78455, 0.8382511, -26.805164, 1.7265625, -24.960938, 1.7537866, -8.025059, -0.0078125, -0.0859375)

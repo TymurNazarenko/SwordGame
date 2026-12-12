@@ -9,17 +9,29 @@ extends RigidBody2D
 
 var last_dash_swing_time: int
 
+func _is_physics_ready() -> bool:
+	var state := PhysicsServer2D.body_get_direct_state(get_rid())
+	return state != null and state.inverse_inertia > 0.0
+
+func _can_swing() -> bool:
+	return _is_physics_ready()
+
 func _swing(dir, target_rpm, max_torque):
+	if not _can_swing():
+		return
+	
 	var state := PhysicsServer2D.body_get_direct_state(get_rid())
 	# How much speed we can still gain in the direction of the swing
 	var target_angular_velocity = target_rpm * TAU / 60.0
 	var velocity_left := maxf(target_angular_velocity - angular_velocity*dir, 0.0)
 	# Torque that would add exactly that much velocity in one tick
-	var torque_needed := velocity_left / (state.inverse_inertia * get_physics_process_delta_time())
+	var delta := get_physics_process_delta_time()
+	var torque_needed := velocity_left / (state.inverse_inertia * delta)
 	apply_torque(dir * minf(torque_needed, max_torque))
 
-func swing(direction: float) -> void:
-	var dir := signf(direction)
+func swing(dir: float) -> void:
+	if not _can_swing():
+		return
 	
 	if dir == 0.0:
 		gravity_scale = 1.0

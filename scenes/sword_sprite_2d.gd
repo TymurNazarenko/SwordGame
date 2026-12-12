@@ -9,4 +9,4 @@ func _process(_delta):
 
 func update_offset():
 	if texture:
-		offset = Vector2(0, -texture.get_height() / 2.0)
+		offset = Vector2(-texture.get_width() / 2.0, -texture.get_height())

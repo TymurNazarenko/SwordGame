@@ -30,7 +30,6 @@ func equip_weapon(index: int) -> void:
 	get_tree().current_scene.add_child(current_weapon)
 	
 	current_weapon.global_position = hand.global_position
-	hand.node_a = NodePath("..")
 	hand.node_b = hand.get_path_to(current_weapon)
 
 func equip_weapon_with_cooldown(index: int) -> void:
