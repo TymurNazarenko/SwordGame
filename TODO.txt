@@ -1,1 +1,1 @@
-- Make one sword
+- Make one fully working sword

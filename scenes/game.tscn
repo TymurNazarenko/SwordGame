@@ -1,10 +1,13 @@
 [gd_scene format=3 uid="uid://b0rr3u6tcp5yk"]
 
 [ext_resource type="PackedScene" uid="uid://bjptg4nftw2va" path="res://scenes/player.tscn" id="1_uwrxv"]
-[ext_resource type="Texture2D" uid="uid://gwfgp8obvet" path="res://assets/sprites/platforms.png" id="2_yqjtg"]
-[ext_resource type="Texture2D" uid="uid://c3q660s08hj0d" path="res://assets/sprites/fruit.png" id="3_lnu2h"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_qcgch"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_nthwe"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uwrxv"]
+size = Vector2(18.5, 8)
 
 [node name="Game" type="Node2D" unique_id=748218730]
 
@@ -23,15 +26,12 @@ shape = SubResource("WorldBoundaryShape2D_qcgch")
 [node name="Right" type="StaticBody2D" parent="." unique_id=2106470126]
 position = Vector2(91, -9)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Right" unique_id=1421112713]
-position = Vector2(-1, 7)
-rotation = -1.5607829
-shape = SubResource("WorldBoundaryShape2D_qcgch")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Right" unique_id=1104357062]
+rotation = -1.5707964
+shape = SubResource("WorldBoundaryShape2D_nthwe")
 
-[node name="Platforms" type="Sprite2D" parent="." unique_id=1598883809]
-position = Vector2(7, 40)
-texture = ExtResource("2_yqjtg")
+[node name="Obstacle" type="StaticBody2D" parent="." unique_id=2129305629]
 
-[node name="Fruit" type="Sprite2D" parent="." unique_id=42562340]
-position = Vector2(120, -14)
-texture = ExtResource("3_lnu2h")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Obstacle" unique_id=919329761]
+position = Vector2(-41.75, 1)
+shape = SubResource("RectangleShape2D_uwrxv")
